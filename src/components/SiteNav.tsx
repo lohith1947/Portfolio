@@ -160,6 +160,7 @@ export function SiteNav() {
         id="site-menu"
         className="menu-dialog"
         aria-label="Site navigation"
+        data-lenis-prevent
         onClose={() => setMenuOpen(false)}
       >
         <div className="menu-dialog__top">

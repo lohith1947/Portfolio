@@ -67,6 +67,7 @@ export function Lightbox({ credential, onSelect, onClose }: LightboxProps) {
       ref={dialogRef}
       className="panel lightbox"
       aria-labelledby="lightbox-title"
+      data-lenis-prevent
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();

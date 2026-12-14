@@ -639,6 +639,7 @@ ol {
   gap: 16px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .panel__head h2 {

@@ -5,34 +5,49 @@
 /* Résumé modal */
 .resume {
   width: min(820px, calc(100vw - 32px));
+  height: min(90dvh, 920px);
 }
 
 .resume__body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  background: var(--surface-inset);
+}
+
+.resume__body:focus {
+  outline: none;
 }
 
 .resume__preview {
+  width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface-inset);
+  background: var(--surface);
+  flex-shrink: 0;
 }
 
 .resume__preview img {
   width: 100%;
   height: auto;
+  display: block;
 }
 
-.resume__actions {
+.resume__foot {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .resume__actions-group {
