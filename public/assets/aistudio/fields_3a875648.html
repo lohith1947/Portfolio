@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fields</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        background: #0c0c0e;
+        overflow: hidden;
+      }
+
+      .field {
+        position: relative;
+        width: 50%;
+        height: 100%;
+        background-color: #0c0c0e;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .field + .field {
+        border-left: 1px solid rgba(244, 244, 240, 0.08);
+      }
+
+      .field canvas {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* Static fallback for reduced motion — no libraries are fetched. */
+      .field[data-static]::before,
+      .field[data-static]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .field[data-static]::before {
+        background-image:
+          radial-gradient(circle at 62% 34%, rgba(180, 240, 86, 0.16), transparent 58%),
+          radial-gradient(circle at 28% 76%, rgba(111, 139, 129, 0.18), transparent 56%);
+      }
+
+      .field[data-static]::after {
+        background-image: radial-gradient(rgba(180, 240, 86, 0.32) 1px, transparent 1.2px);
+        background-size: 26px 26px;
+        opacity: 0.5;
+      }
+
+      .field[data-static='net']::after {
+        background-image:
+          radial-gradient(rgba(180, 240, 86, 0.34) 1px, transparent 1.2px),
+          radial-gradient(rgba(180, 240, 86, 0.22) 1px, transparent 1.2px);
+        background-size:
+          44px 44px,
+          71px 71px;
+        background-position:
+          0 0,
+          18px 26px;
+        opacity: 0.7;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          flex-direction: column;
+        }
+
+        .field {
+          width: 100%;
+          height: 50%;
+        }
+
+        .field + .field {
+          border-left: 0;
+          border-top: 1px solid rgba(244, 244, 240, 0.08);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .field[data-static='net']::before {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="field" id="net" aria-hidden="true"></div>
+    <div class="field" id="dots" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function markStatic(id) {
+          document.getElementById(id).setAttribute('data-static', id);
+        }
+
+        if (reduce || !window.THREE || !window.VANTA) {
+          markStatic('net');
+          markStatic('dots');
+          return;
+        }
+
+        var net = window.VANTA.NET({
+          el: '#net',
+          THREE: window.THREE,
+          mouseControls: true,
+          touchControls: false,
+          gyroControls: false,
+          minHeight: 200,
+          minWidth: 200,
+          scale: 1,
+          scaleMobile: 1,
+          points: 8,
+          maxDistance: 21,
+          spacing: 19,
+          showDots: true,
+          color: 0xb4f056,
+          backgroundColor: 0x0c0c0e,
+        });
+
+        var dots = window.VANTA.DOTS({
+          el: '#dots',
+          THREE: window.THREE,
+          mouseControls: true,
+          touchControls: false,
+          gyroControls: false,
+          minHeight: 200,
+          minWidth: 200,
+          scale: 1,
+          scaleMobile: 2,
+          color: 0xb4f056,
+          color2: 0x6f8b81,
+          backgroundColor: 0x0c0c0e,
+          size: 2.2,
+          spacing: 26,
+          showLines: false,
+        });
+
+        window.addEventListener(
+          'pagehide',
+          function () {
+            try {
+              net.destroy();
+              dots.destroy();
+            } catch (error) {}
+          },
+          { once: true }
+        );
+      })();
+    </script>
+  </body>
+</html>

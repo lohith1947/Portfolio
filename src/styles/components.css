@@ -1,0 +1,168 @@
+/* =========================================================
+   Modals (Résumé Dialog, Credential Lightbox) & Plate Motion
+   ========================================================= */
+
+/* Résumé modal */
+.resume {
+  width: min(820px, calc(100vw - 32px));
+}
+
+.resume__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.resume__preview {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+.resume__preview img {
+  width: 100%;
+  height: auto;
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resume__actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Credential Lightbox modal */
+.lightbox {
+  width: min(940px, calc(100vw - 32px));
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lightbox__counter {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  padding-inline: 6px;
+}
+
+.lightbox__media {
+  padding: 24px;
+  background: var(--surface-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  flex: 1;
+  min-height: 260px;
+}
+
+.lightbox__media img {
+  max-height: min(62dvh, 620px);
+  width: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.lightbox__pdf-wrap {
+  position: relative;
+  width: 100%;
+  height: min(62dvh, 620px);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lightbox__pdf {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+.lightbox__pdf-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.lightbox__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lightbox__foot p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+/* Subtle PromptShield scanline motion on hover */
+.plate-scan {
+  transition: opacity var(--dur-med) var(--ease);
+}
+
+.artboard:hover .plate-scan {
+  animation: scanSweep 2.4s var(--ease) infinite;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(42px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lightbox__controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

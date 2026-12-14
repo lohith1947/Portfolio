@@ -1,0 +1,83 @@
+/* =========================================================
+   Design Tokens — Single Source of Truth
+   8pt spacing scale · Palette (#121210 / #161714 / #8fb857)
+   ========================================================= */
+
+:root {
+  /* Palette */
+  --bg: #121210;
+  --surface: #161714;
+  --surface-elevated: #1c1e1a;
+  --surface-inset: #10110e;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text: #f3f3ef;
+  --text-muted: #a1a39c;
+  --text-subtle: #71736c;
+
+  /* Accent — calm, lower-brightness botanical lime-olive */
+  --accent: #8fb857;
+  --accent-hover: #a1c96a;
+  --accent-surface: #7da14c;
+  --accent-dim: rgba(143, 184, 87, 0.09);
+  --accent-border: rgba(143, 184, 87, 0.34);
+  --accent-glow: rgba(143, 184, 87, 0.18);
+  --accent-ink: #121210;
+
+  /* Typography (1 display + 1 body + 1 mono strictly where meaningful) */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  /* 8pt Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-12: 96px;
+  --space-18: 144px;
+
+  /* Layout */
+  --max: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --nav-h: 64px;
+  --section-gap: clamp(96px, 10vw, 144px);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
+  --shadow-glow: 0 0 0 1px var(--accent-border), 0 20px 44px -28px rgba(0, 0, 0, 0.78);
+  --shadow-btn: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  --shadow-nav: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
