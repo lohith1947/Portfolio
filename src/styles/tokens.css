@@ -1,34 +1,110 @@
 /* =========================================================
    Design Tokens — Single Source of Truth
-   8pt spacing scale · Palette (#121210 / #161714 / #8fb857)
+   8pt spacing scale · Dual-Mode Palette:
+   Dark:  Charcoal Grey (#101114) · Moonlit Silver (#EEF1F6) · Signal Red (#E12D39)
+   Light: Moonlit Silver Stone (#E6E9EF) · Deep Charcoal (#14161B) · Signal Red (#D62430)
    ========================================================= */
 
 :root {
-  /* Palette */
-  --bg: #121210;
-  --surface: #161714;
-  --surface-elevated: #1c1e1a;
-  --surface-inset: #10110e;
+  /* Core Palette — Charcoal Grey (Dark Mode Default) */
+  --bg: #101114;
+  --surface: #17191e;
+  --surface-elevated: #20232b;
+  --surface-inset: #0b0c0f;
 
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Sculpted Borderless Smoked-Glass Surfaces */
+  --glass-bg: linear-gradient(
+    152deg,
+    rgba(226, 232, 244, 0.085) 0%,
+    rgba(28, 31, 38, 0.66) 36%,
+    rgba(16, 17, 21, 0.86) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    152deg,
+    rgba(232, 237, 248, 0.1) 0%,
+    rgba(27, 30, 38, 0.82) 40%,
+    rgba(14, 15, 19, 0.94) 100%
+  );
+  --glass-bg-inset: linear-gradient(
+    160deg,
+    rgba(216, 224, 238, 0.04) 0%,
+    rgba(12, 13, 17, 0.84) 48%,
+    rgba(8, 9, 12, 0.94) 100%
+  );
+  --glass-bg-btn: linear-gradient(
+    145deg,
+    rgba(232, 237, 248, 0.13) 0%,
+    rgba(190, 198, 214, 0.055) 48%,
+    rgba(24, 26, 33, 0.34) 100%
+  );
+  --glass-bg-primary: linear-gradient(
+    140deg,
+    rgba(242, 66, 78, 0.95) 0%,
+    rgba(216, 36, 49, 0.92) 52%,
+    rgba(156, 20, 31, 0.96) 100%
+  );
+  --glass-blur: blur(22px) saturate(145%);
+  --glass-blur-heavy: blur(28px) saturate(160%);
 
-  /* Text */
-  --text: #f3f3ef;
-  --text-muted: #a1a39c;
-  --text-subtle: #71736c;
+  /* Internal Machined Bevel Lights (replaces thin AI-like outer borders) */
+  --glass-border: rgba(226, 232, 244, 0.1);
+  --glass-border-hover: rgba(225, 45, 57, 0.42);
+  --glass-inset-highlight: inset 0 1px 0 rgba(236, 240, 248, 0.16),
+    inset 1px 0 0 rgba(236, 240, 248, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.62);
+  --glass-inset-hover: inset 0 1px 0 rgba(242, 245, 252, 0.24),
+    inset 0 -1px 0 rgba(225, 45, 57, 0.28);
+  --glass-inset-btn: inset 0 1px 0 rgba(255, 230, 232, 0.46),
+    inset 0 -1px 0 rgba(78, 6, 12, 0.48);
 
-  /* Accent — calm, lower-brightness botanical lime-olive */
-  --accent: #8fb857;
-  --accent-hover: #a1c96a;
-  --accent-surface: #7da14c;
-  --accent-dim: rgba(143, 184, 87, 0.09);
-  --accent-border: rgba(143, 184, 87, 0.34);
-  --accent-glow: rgba(143, 184, 87, 0.18);
-  --accent-ink: #121210;
+  /* Specular Moonlit-Silver Sheen + Crimson Caustic Corner Reflection */
+  --glass-sheen: radial-gradient(
+      ellipse 68% 58% at 100% 100%,
+      rgba(225, 45, 57, 0.11) 0%,
+      rgba(165, 22, 34, 0.04) 44%,
+      transparent 72%
+    ),
+    linear-gradient(
+      132deg,
+      rgba(236, 240, 248, 0.12) 0%,
+      rgba(236, 240, 248, 0.025) 24%,
+      transparent 48%
+    );
 
-  /* Typography (1 display + 1 body + 1 mono strictly where meaningful) */
+  /* Hairlines strictly for internal content dividers */
+  --border: rgba(212, 218, 230, 0.1);
+  --border-strong: rgba(220, 226, 238, 0.18);
+
+  /* Typography Ink — Moonlit Silver Scale */
+  --text: #eef1f6;
+  --text-muted: #adb4c2;
+  --text-subtle: #788090;
+
+  /* Accent — Signal Red (editorial crimson caustic amplifier) */
+  --accent: #e12d39;
+  --accent-hover: #f24753;
+  --accent-deep: #9e1722;
+  --accent-surface: #141317;
+  --accent-dim: rgba(225, 45, 57, 0.14);
+  --accent-border: rgba(225, 45, 57, 0.44);
+  --accent-glow: rgba(225, 45, 57, 0.28);
+  --accent-ink: #fafbfe;
+
+  /* SVG Schematic Tokens (Plates.tsx) */
+  --plate-panel: #14161b;
+  --plate-ink: #eef1f6;
+  --plate-ink-soft: #d8dee9;
+  --plate-muted: #9ea5b5;
+  --plate-subtle: #7a8294;
+  --plate-rule: rgba(220, 226, 238, 0.1);
+  --plate-rule-soft: rgba(220, 226, 238, 0.07);
+  --plate-wire: rgba(186, 194, 210, 0.34);
+  --plate-accent: #e12d39;
+  --plate-accent-text: #f24753;
+  --plate-accent-fill: rgba(225, 45, 57, 0.14);
+  --plate-track: rgba(220, 226, 238, 0.14);
+
+  /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -56,19 +132,139 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  /* Shadows */
-  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.72);
-  --shadow-glow: 0 0 0 1px var(--accent-border), 0 20px 44px -28px rgba(0, 0, 0, 0.78);
-  --shadow-btn: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
-  --shadow-nav: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+  /* Sculpted Elevation Shadows — deep physical depth without thin outer borders */
+  --shadow-card: 0 26px 64px -22px rgba(0, 0, 0, 0.86),
+    0 8px 24px -12px rgba(0, 0, 0, 0.65),
+    var(--glass-inset-highlight);
+  --shadow-glow: 0 32px 72px -20px rgba(0, 0, 0, 0.92),
+    0 14px 44px -18px rgba(225, 45, 57, 0.34),
+    var(--glass-inset-hover);
+  --shadow-btn: 0 16px 34px -12px rgba(0, 0, 0, 0.78),
+    0 8px 28px -8px rgba(225, 45, 57, 0.48),
+    var(--glass-inset-btn);
+  --shadow-nav: 0 22px 52px -16px rgba(0, 0, 0, 0.78),
+    var(--glass-inset-highlight);
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 180ms;
-  --dur-med: 320ms;
+  --dur-med: 340ms;
 
   color-scheme: dark;
+}
+
+/* =========================================================
+   LIGHT MODE — Warm French Biscuit · Espresso Obsidian · Lacquer Red
+   Luxury travertine-biscuit warmth with sculpted frosted alabaster glass
+   ========================================================= */
+:root[data-theme='light'] {
+  --bg: #efe6d8;
+  --surface: #f6efe4;
+  --surface-elevated: #fcf8f1;
+  --surface-inset: #e3d6c3;
+
+  /* Borderless Frosted Biscuit-Alabaster Glass Surfaces */
+  --glass-bg: linear-gradient(
+    152deg,
+    rgba(255, 251, 244, 0.86) 0%,
+    rgba(246, 238, 226, 0.7) 44%,
+    rgba(233, 221, 204, 0.6) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    152deg,
+    rgba(255, 252, 246, 0.94) 0%,
+    rgba(247, 239, 227, 0.86) 48%,
+    rgba(236, 225, 209, 0.8) 100%
+  );
+  --glass-bg-inset: linear-gradient(
+    160deg,
+    rgba(224, 211, 192, 0.74) 0%,
+    rgba(236, 226, 211, 0.85) 55%,
+    rgba(246, 239, 229, 0.9) 100%
+  );
+  --glass-bg-btn: linear-gradient(
+    145deg,
+    rgba(255, 251, 244, 0.88) 0%,
+    rgba(242, 233, 219, 0.68) 55%,
+    rgba(228, 216, 198, 0.58) 100%
+  );
+  --glass-bg-primary: linear-gradient(
+    140deg,
+    rgba(222, 46, 58, 0.96) 0%,
+    rgba(198, 30, 42, 0.95) 54%,
+    rgba(154, 18, 28, 0.98) 100%
+  );
+
+  --glass-border: rgba(42, 30, 20, 0.1);
+  --glass-border-hover: rgba(201, 34, 46, 0.38);
+  --glass-inset-highlight: inset 0 1px 0 rgba(255, 252, 246, 0.96),
+    inset 1px 0 0 rgba(255, 251, 244, 0.68),
+    inset 0 -1px 0 rgba(48, 34, 22, 0.09);
+  --glass-inset-hover: inset 0 1px 0 rgba(255, 253, 248, 1),
+    inset 0 -1px 0 rgba(201, 34, 46, 0.25);
+  --glass-inset-btn: inset 0 1px 0 rgba(255, 238, 234, 0.56),
+    inset 0 -1px 0 rgba(92, 10, 16, 0.36);
+
+  --glass-sheen: radial-gradient(
+      ellipse 70% 60% at 100% 100%,
+      rgba(201, 34, 46, 0.095) 0%,
+      rgba(186, 114, 58, 0.045) 44%,
+      transparent 72%
+    ),
+    linear-gradient(
+      132deg,
+      rgba(255, 252, 245, 0.78) 0%,
+      rgba(255, 250, 240, 0.2) 28%,
+      transparent 52%
+    );
+
+  --border: rgba(42, 30, 20, 0.11);
+  --border-strong: rgba(42, 30, 20, 0.18);
+
+  /* Typography Ink — Warm Espresso Obsidian Scale */
+  --text: #1d1713;
+  --text-muted: #594d43;
+  --text-subtle: #827366;
+
+  /* Accent — Deep Crimson Lacquer tuned for warm biscuit */
+  --accent: #c9222e;
+  --accent-hover: #b01924;
+  --accent-deep: #87121c;
+  --accent-surface: #e6dac8;
+  --accent-dim: rgba(201, 34, 46, 0.11);
+  --accent-border: rgba(201, 34, 46, 0.38);
+  --accent-glow: rgba(201, 34, 46, 0.22);
+  --accent-ink: #fdf9f4;
+
+  /* SVG Schematic Tokens for Warm Biscuit */
+  --plate-panel: #fbf6ee;
+  --plate-ink: #1d1713;
+  --plate-ink-soft: #382e26;
+  --plate-muted: #615347;
+  --plate-subtle: #847466;
+  --plate-rule: rgba(42, 30, 20, 0.11);
+  --plate-rule-soft: rgba(42, 30, 20, 0.065);
+  --plate-wire: rgba(56, 46, 38, 0.34);
+  --plate-accent: #c9222e;
+  --plate-accent-text: #b51b27;
+  --plate-accent-fill: rgba(201, 34, 46, 0.1);
+  --plate-track: rgba(42, 30, 20, 0.12);
+
+  /* Soft Warm Architectural Elevation Shadows on Biscuit Canvas */
+  --shadow-card: 0 22px 54px -22px rgba(48, 34, 22, 0.16),
+    0 6px 18px -8px rgba(48, 34, 22, 0.09),
+    var(--glass-inset-highlight);
+  --shadow-glow: 0 28px 64px -20px rgba(48, 34, 22, 0.21),
+    0 12px 38px -14px rgba(201, 34, 46, 0.25),
+    var(--glass-inset-hover);
+  --shadow-btn: 0 14px 32px -12px rgba(201, 34, 46, 0.42),
+    0 6px 16px -6px rgba(48, 34, 22, 0.18),
+    var(--glass-inset-btn);
+  --shadow-nav: 0 18px 44px -16px rgba(48, 34, 22, 0.17),
+    var(--glass-inset-highlight);
+
+  color-scheme: light;
 }
 
 ::selection {

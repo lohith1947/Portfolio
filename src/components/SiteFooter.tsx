@@ -1,58 +1,16 @@
-import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useState } from 'react';
 import { profile } from '../data/content';
 import { copyText } from '../lib/copy';
 import { scrollToTop } from '../lib/scroll';
 import { useToast } from '../lib/toast';
-import { useReducedMotion } from '../hooks/useMedia';
+import { SectionField } from './SectionField';
 import { FindMeOnline } from './FindMeOnline';
 import { Magnetic } from './Magnetic';
-import { ArrowUp, Check, Copy } from './Icons';
+import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from './Icons';
 
 export function SiteFooter() {
   const toast = useToast();
-  const reduced = useReducedMotion();
-  const scope = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
-
-  useGSAP(
-    () => {
-      if (reduced) return;
-
-      gsap.from('.contact__head > *', {
-        y: 26,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.contact__head',
-          start: 'top 86%',
-          once: true,
-        },
-      });
-
-      gsap.from('.profile-tile-wrap', {
-        y: 22,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.profile-links__grid',
-          start: 'top 88%',
-          once: true,
-        },
-      });
-
-      ScrollTrigger.refresh();
-    },
-    { scope, dependencies: [reduced] }
-  );
 
   const copyEmail = async () => {
     const ok = await copyText(profile.email);
@@ -66,14 +24,24 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="contact" id="contact" ref={scope} aria-labelledby="contact-title">
+    <footer
+      className="contact section--with-field"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
+      <SectionField variant="horizon" />
+
       <div className="shell contact__inner">
         <div className="contact__head">
           <h2 className="contact__title" id="contact-title">
-            Let’s build something that <span className="contact__accent">holds.</span>
+            <span className="contact__lead-words">Let’s build something that</span>{' '}
+            <span className="contact__accent">holds.</span>
+            <span className="contact__title-rule" aria-hidden="true" />
           </h2>
+
           <p className="contact__lead">
-            Open to 2027 internships and security engineering roles. Reach out directly by email.
+            Open to 2027 internships and security engineering roles. Copy my email, open your mail
+            app directly, or reach out across any of the platforms.
           </p>
 
           <div className="contact__cta">
@@ -86,10 +54,22 @@ export function SiteFooter() {
               >
                 <span className="email-cta__address">{profile.email}</span>
                 <span className="email-cta__badge">
-                  {copied ? <Check size={17} /> : <Copy size={17} />}
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </span>
               </button>
+            </Magnetic>
+
+            <Magnetic strength={0.14}>
+              <a
+                className="btn btn--secondary contact__mailto"
+                href={`mailto:${profile.email}`}
+                aria-label={`Open mail app to email ${profile.email}`}
+              >
+                <Mail size={16} />
+                <span>Open mail app</span>
+                <ArrowUpRight size={14} className="btn__arrow" />
+              </a>
             </Magnetic>
           </div>
         </div>
@@ -107,7 +87,7 @@ export function SiteFooter() {
 
           <button type="button" className="footer__top" onClick={() => scrollToTop()}>
             <span>Back to top</span>
-            <ArrowUp size={15} className="footer__top-arrow" />
+            <ArrowUp size={14} className="footer__top-arrow" aria-hidden="true" />
           </button>
         </div>
       </div>

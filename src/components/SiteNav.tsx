@@ -2,42 +2,31 @@ import { useEffect, useRef, useState } from 'react';
 import { profile, navItems } from '../data/content';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useNavApi, useUI } from '../lib/ui';
+import { useTheme } from '../lib/theme';
 import { FindMeOnline } from './FindMeOnline';
-import { ArrowUpRight, Close, Menu } from './Icons';
+import { Magnetic } from './Magnetic';
+import { ArrowUpRight, Close, Menu, Moon, Sun } from './Icons';
 
 export function SiteNav() {
   const api = useNavApi();
   const ui = useUI();
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const lastScrollY = useRef(0);
 
   useScrollLock(menuOpen);
 
-  /* Hide floating pill on scroll down, reveal on scroll up */
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (menuOpen) {
-        setHidden(false);
-      } else if (y > 140 && y > lastScrollY.current + 6) {
-        setHidden(true);
-      } else if (y < lastScrollY.current - 6 || y <= 80) {
-        setHidden(false);
-      }
-      lastScrollY.current = y;
+      setScrolled(window.scrollY > 28);
     };
-
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
+  }, []);
 
-  /* Active section observer on home route */
   useEffect(() => {
     if (api.path !== '/') {
       setActiveId(api.path.startsWith('/work/') ? 'work' : '');
@@ -65,13 +54,13 @@ export function SiteNav() {
             bestId = id;
           }
         }
-        if (window.scrollY < 260) {
+        if (window.scrollY < 240) {
           setActiveId('');
         } else if (bestId) {
           setActiveId(bestId);
         }
       },
-      { rootMargin: '-25% 0px -45% 0px', threshold: [0, 0.15, 0.35, 0.6] }
+      { rootMargin: '-22% 0px -48% 0px', threshold: [0, 0.15, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -102,8 +91,8 @@ export function SiteNav() {
 
   return (
     <>
-      <header className={`nav-shell${hidden ? ' is-hidden' : ''}`}>
-        <nav className={`nav${scrolled ? ' is-scrolled' : ''}`} aria-label="Primary">
+      <header className={`nav-shell${scrolled ? ' is-scrolled' : ''}`}>
+        <div className={`nav${scrolled ? ' is-scrolled' : ''}`}>
           <a
             className="nav__brand"
             href="/"
@@ -119,7 +108,7 @@ export function SiteNav() {
             <span className="nav__name">{profile.name}</span>
           </a>
 
-          <div className="nav__links">
+          <nav className="nav__links" aria-label="Primary">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -134,13 +123,37 @@ export function SiteNav() {
                 {item.label}
               </a>
             ))}
-          </div>
+          </nav>
 
           <div className="nav__actions">
-            <button type="button" className="btn btn--primary btn--sm nav-resume" onClick={ui.openResume}>
-              <span>Résumé</span>
-              <ArrowUpRight size={15} className="btn__arrow" />
-            </button>
+            <Magnetic strength={0.18}>
+              <button
+                type="button"
+                className="theme-toggle"
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                data-tooltip={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                onClick={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = event.clientX || rect.left + rect.width / 2;
+                  const y = event.clientY || rect.top + rect.height / 2;
+                  toggleTheme({ x, y });
+                }}
+              >
+                <span className="theme-toggle__icon" key={theme}>
+                  {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+                </span>
+              </button>
+            </Magnetic>
+            <Magnetic>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm nav-resume"
+                onClick={ui.openResume}
+              >
+                <span>Résumé</span>
+                <ArrowUpRight size={14} className="btn__arrow" />
+              </button>
+            </Magnetic>
             <button
               type="button"
               className="menu-button"
@@ -152,7 +165,7 @@ export function SiteNav() {
               {menuOpen ? <Close size={18} /> : <Menu size={18} />}
             </button>
           </div>
-        </nav>
+        </div>
       </header>
 
       <dialog
@@ -179,7 +192,7 @@ export function SiteNav() {
             <span className="nav__name">{profile.name}</span>
           </a>
           <button type="button" className="menu-close" onClick={closeMenu} aria-label="Close menu">
-            <Close size={20} />
+            <Close size={18} />
           </button>
         </div>
 
@@ -205,7 +218,7 @@ export function SiteNav() {
             <div className="menu-dialog__cta" style={{ '--stagger': navItems.length } as React.CSSProperties}>
               <button type="button" className="btn btn--primary" onClick={openResumeFromMenu}>
                 <span>View Résumé</span>
-                <ArrowUpRight size={16} className="btn__arrow" />
+                <ArrowUpRight size={15} className="btn__arrow" />
               </button>
             </div>
           </div>

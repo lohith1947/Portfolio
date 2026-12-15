@@ -3,58 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121210" />
-    <title>Lohith Mudadla — Software Engineer & Security Researcher</title>
+    <meta name="theme-color" content="#101114" />
+    <title>Lohith Mudadla — Software Engineer &amp; Security Researcher</title>
     <meta
       name="description"
       content="Lohith Mudadla is a computer science student at IIITDM Jabalpur working across software development, network forensics and applied machine learning. Four selected studies, including PromptShield and Sentinel."
     />
     <meta name="author" content="Lohith Mudadla" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lohith Mudadla — Software Engineer & Security Researcher" />
+    <meta property="og:site_name" content="Lohith Mudadla" />
+    <meta property="og:title" content="Lohith Mudadla — Software Engineer &amp; Security Researcher" />
     <meta
       property="og:description"
-      content="Systems that hold up under scrutiny. Software development, network forensics and applied ML."
+      content="Systems that hold up under scrutiny. Software development, network forensics, and applied ML by Lohith Mudadla."
     />
-    <meta property="og:image" content="/assets/portrait.webp" />
+    <meta property="og:image" content="/assets/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta
+      property="og:image:alt"
+      content="Lohith Mudadla — Software Engineer &amp; Security Researcher. Systems that hold up under scrutiny."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lohith Mudadla — Software Engineer & Security Researcher" />
+    <meta name="twitter:title" content="Lohith Mudadla — Software Engineer &amp; Security Researcher" />
     <meta
       name="twitter:description"
-      content="Systems that hold up under scrutiny. Software development, network forensics and applied ML."
+      content="Systems that hold up under scrutiny. Software development, network forensics, and applied ML by Lohith Mudadla."
     />
-    <meta name="twitter:image" content="/assets/portrait.webp" />
-
+    <meta name="twitter:image" content="/assets/og-card.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Lohith Mudadla — Software Engineer &amp; Security Researcher"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-
-    <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
-
     <style>
       html {
-        background: #121210;
+        background: #101114;
         color-scheme: dark;
       }
-
+      html[data-theme='light'] {
+        background: #efe6d8;
+        color-scheme: light;
+      }
       body {
         margin: 0;
-        background: #121210;
-        color: #f3f3ef;
-        font-family: 'DM Sans', system-ui, sans-serif;
+        background: #101114;
+        color: #eef1f6;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       }
-
+      html[data-theme='light'] body {
+        background: #efe6d8;
+        color: #1d1713;
+      }
       :focus-visible {
-        outline: 2px solid #8fb857;
+        outline: 2px solid #e12d39;
         outline-offset: 3px;
       }
-
+    </style>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
       .boot {
         display: grid;
         min-height: 100svh;
@@ -62,22 +85,19 @@
         padding: 2rem;
         text-align: center;
       }
-
       .boot p {
-        max-width: 34ch;
-        color: #9a9aa2;
+        max-width: 38ch;
+        color: #9ca3b0;
         line-height: 1.7;
       }
-
       .boot strong {
         display: block;
-        margin-bottom: 0.6rem;
-        color: #f4f4f0;
-        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: #eef1f6;
+        font-size: 1.05rem;
         font-weight: 600;
       }
     </style>
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

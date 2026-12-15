@@ -145,9 +145,38 @@ export const profile: Profile = {
 
 export const navItems = [
   { id: 'work', label: 'Work' },
-  { id: 'capabilities', label: 'How I Build' },
+  { id: 'capabilities', label: 'Approach' },
   { id: 'record', label: 'Record' },
   { id: 'contact', label: 'Contact' },
+];
+
+export interface ProofHighlight {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export const proofHighlights: ProofHighlight[] = [
+  {
+    value: '15',
+    label: 'AI interfaces protected',
+    detail: 'PromptShield · Chrome Web Store',
+  },
+  {
+    value: '200+',
+    label: 'Automated IDS tests',
+    detail: 'Sentinel 5-stage pipeline',
+  },
+  {
+    value: '100+',
+    label: 'Hands-on security labs',
+    detail: '50+ Splunk SIEM alerts triaged',
+  },
+  {
+    value: 'Runner-up',
+    label: 'Gen AI Exchange Hackathon',
+    detail: 'Google Cloud × Hack2Skill',
+  },
 ];
 
 export const projects: Project[] = [

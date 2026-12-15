@@ -1,16 +1,54 @@
-import type Lenis from 'lenis';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-let instance: Lenis | null = null;
+let lenis: Lenis | null = null;
+let rafCallback: ((time: number) => void) | null = null;
 let lockCount = 0;
 
-export function setLenis(next: Lenis | null) {
-  instance = next;
+/* Butter-smooth velvet inertial scrolling synced frame-for-frame with GSAP */
+export function initScroll(reduced: boolean) {
+  destroyScroll();
+  if (reduced) return;
+
+  lenis = new Lenis({
+    lerp: 0.068,
+    wheelMultiplier: 0.92,
+    touchMultiplier: 1.35,
+    smoothWheel: true,
+    syncTouch: true,
+    syncTouchLerp: 0.075,
+    prevent: (node) =>
+      node.tagName === 'DIALOG' || Boolean(node.closest('dialog, [data-lenis-prevent]')),
+  });
+
+  lenis.on('scroll', ScrollTrigger.update);
+
+  rafCallback = (time: number) => {
+    lenis?.raf(time * 1000);
+  };
+  gsap.ticker.add(rafCallback);
+  gsap.ticker.lagSmoothing(0);
+
+  if (lockCount > 0) {
+    lenis.stop();
+  }
 }
 
-/** Re-measure the page after a route change so scroll targets are not clamped
- *  against the previous page's height. */
+export function destroyScroll() {
+  if (rafCallback) {
+    gsap.ticker.remove(rafCallback);
+    rafCallback = null;
+  }
+  if (lenis) {
+    lenis.destroy();
+    lenis = null;
+  }
+}
+
 export function refreshScroll() {
-  instance?.resize();
+  lenis?.resize();
+  ScrollTrigger.refresh();
 }
 
 export function setScrollLock(locked: boolean) {
@@ -20,17 +58,30 @@ export function setScrollLock(locked: boolean) {
   document.documentElement.classList.toggle('scroll-locked', active);
   document.documentElement.style.overflow = active ? 'hidden' : '';
 
-  if (!instance) return;
-  if (active) instance.stop();
-  else instance.start();
+  if (lenis) {
+    if (active) lenis.stop();
+    else lenis.start();
+  }
 }
 
 export function scrollToY(y: number, immediate = false) {
-  if (instance) {
-    instance.scrollTo(y, { immediate, duration: immediate ? 0 : 1.1 });
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (lenis && !prefersReduced) {
+    lenis.scrollTo(y, {
+      immediate,
+      duration: immediate ? 0 : 1.45,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+    });
     return;
   }
-  window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
+
+  window.scrollTo({
+    top: y,
+    behavior: immediate || prefersReduced ? 'auto' : 'smooth',
+  });
 }
 
 export function scrollToSection(id: string, immediate = false) {
@@ -39,7 +90,7 @@ export function scrollToSection(id: string, immediate = false) {
     scrollToY(0, immediate);
     return;
   }
-  const offset = id === 'top' ? 0 : 86;
+  const offset = id === 'top' ? 0 : 88;
   const top = element.getBoundingClientRect().top + window.scrollY - offset;
   scrollToY(Math.max(0, top), immediate);
 }

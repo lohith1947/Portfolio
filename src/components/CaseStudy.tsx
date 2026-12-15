@@ -10,10 +10,10 @@ export function CaseStudy({ project }: { project: Project }) {
   const next = projects[(index + 1) % projects.length];
 
   const sections = [
-    { id: 'problem', label: 'Problem' },
-    { id: 'approach', label: 'Approach' },
-    { id: 'tradeoffs', label: 'Tradeoffs' },
-    { id: 'outcome', label: 'Outcome' },
+    { id: 'problem', label: 'What was broken' },
+    { id: 'approach', label: 'How it is built' },
+    { id: 'tradeoffs', label: 'Engineering tradeoffs' },
+    { id: 'outcome', label: 'Measured outcomes' },
   ];
 
   return (
@@ -29,7 +29,7 @@ export function CaseStudy({ project }: { project: Project }) {
             }}
           >
             <ArrowLeft size={16} className="case-page__back-arrow" />
-            <span>All selected work</span>
+            <span>Back to selected work</span>
           </a>
         </div>
 
@@ -41,7 +41,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <p className="case-hero__outcome">{project.outcome}</p>
             <p className="case-hero__summary">{project.summary}</p>
             <ul className="tag-list" aria-label="Technologies used">
-              {project.stack.slice(0, 6).map((item) => (
+              {project.stack.map((item) => (
                 <li className="tag-pill" key={item}>
                   {item}
                 </li>
@@ -59,9 +59,9 @@ export function CaseStudy({ project }: { project: Project }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {link.kind === 'chrome' ? <ChromeStore size={16} /> : <GitHub size={16} />}
+                  {link.kind === 'chrome' ? <ChromeStore size={15} /> : <GitHub size={15} />}
                   <span>{link.label}</span>
-                  <ArrowUpRight size={15} className="btn__arrow" />
+                  <ArrowUpRight size={14} className="btn__arrow" />
                 </a>
               ))
             ) : (
@@ -159,7 +159,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <span className="case-next__title">{next.name}</span>
           </div>
           <span className="case-next__arrow" aria-hidden="true">
-            <ArrowRight size={22} />
+            <ArrowRight size={20} />
           </span>
         </a>
       </div>

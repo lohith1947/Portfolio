@@ -1,5 +1,6 @@
 /* =========================================================
    Modals (Résumé Dialog, Credential Lightbox) & Plate Motion
+   Charcoal Grey · Moonlit Silver · Signal Red
    ========================================================= */
 
 /* Résumé modal */
@@ -8,15 +9,59 @@
   height: min(90dvh, 920px);
 }
 
+.resume__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.resume__zoom-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: var(--glass-bg-btn);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: var(--glass-inset-highlight);
+  transition:
+    color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.resume__zoom-level:hover,
+.resume__zoom-level:focus-visible {
+  color: var(--text);
+  background: rgba(236, 240, 248, 0.12);
+}
+
+.panel__icon-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .resume__body {
   flex: 1 1 auto;
   min-height: 0;
   padding: 24px;
-  overflow-y: auto;
+  overflow: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
-  background: var(--surface-inset);
+  background: rgba(10, 11, 14, 0.72);
 }
 
 .resume__body:focus {
@@ -25,11 +70,20 @@
 
 .resume__preview {
   width: 100%;
+  min-width: 100%;
+  margin: 0 auto;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 0;
+  background: rgba(18, 20, 26, 0.8);
+  box-shadow: var(--shadow-card);
   flex-shrink: 0;
+  cursor: zoom-in;
+  transition: width 240ms var(--ease);
+}
+
+.resume__preview.is-zoomed {
+  cursor: zoom-out;
 }
 
 .resume__preview img {
@@ -47,7 +101,7 @@
   gap: 12px;
   padding: 16px 24px;
   border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: rgba(236, 240, 248, 0.025);
 }
 
 .resume__actions-group {
@@ -78,7 +132,7 @@
 
 .lightbox__media {
   padding: 24px;
-  background: var(--surface-inset);
+  background: rgba(10, 11, 14, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,7 +145,8 @@
   max-height: min(62dvh, 620px);
   width: auto;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: 0;
+  box-shadow: var(--shadow-card);
 }
 
 .lightbox__pdf-wrap {
@@ -100,8 +155,9 @@
   height: min(62dvh, 620px);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 0;
+  background: rgba(18, 20, 26, 0.8);
+  box-shadow: var(--shadow-card);
 }
 
 .lightbox__pdf {
@@ -135,7 +191,7 @@
   gap: 16px;
   padding: 18px 24px;
   border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: rgba(236, 240, 248, 0.025);
 }
 
 .lightbox__foot p {
@@ -176,8 +232,38 @@
     align-items: flex-start;
   }
 
-  .lightbox__controls {
+  .lightbox__controls,
+  .resume__controls {
     width: 100%;
     justify-content: flex-end;
   }
+}
+
+:root[data-theme='light'] .resume__body,
+:root[data-theme='light'] .lightbox__media {
+  background: rgba(227, 214, 195, 0.62);
+}
+
+:root[data-theme='light'] .resume__preview,
+:root[data-theme='light'] .lightbox__pdf-wrap {
+  background: rgba(255, 251, 244, 0.94);
+}
+
+:root[data-theme='light'] .resume__zoom-level {
+  color: var(--text-muted);
+  box-shadow:
+    0 6px 16px -8px rgba(48, 34, 22, 0.14),
+    var(--glass-inset-highlight);
+}
+
+:root[data-theme='light'] .resume__zoom-level:hover,
+:root[data-theme='light'] .resume__zoom-level:focus-visible {
+  color: var(--accent);
+  background: rgba(255, 251, 244, 0.92);
+}
+
+:root[data-theme='light'] .panel__head,
+:root[data-theme='light'] .resume__foot,
+:root[data-theme='light'] .lightbox__foot {
+  background: rgba(252, 247, 238, 0.62);
 }

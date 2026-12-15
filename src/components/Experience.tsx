@@ -7,11 +7,11 @@ import { useReducedMotion } from '../hooks/useMedia';
 import { useUI } from '../lib/ui';
 import { SectionField } from './SectionField';
 import { SectionHead } from './SectionHead';
-import { ArrowUpRight, Shield } from './Icons';
+import { ArrowUpRight, FileText } from './Icons';
 
 export function Experience() {
-  const reduced = useReducedMotion();
   const ui = useUI();
+  const reduced = useReducedMotion();
   const scope = useRef<HTMLElement>(null);
 
   const featuredExp = credentials.find((item) => item.tier === 'experience');
@@ -36,9 +36,9 @@ export function Experience() {
       });
 
       gsap.from('.record-row', {
-        y: 22,
+        y: 24,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.68,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -49,11 +49,11 @@ export function Experience() {
         },
       });
 
-      gsap.from('.cred-featured, .cred-major-card', {
+      gsap.from('.cred-featured, .cred-major-card, .cred-row', {
         y: 26,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
+        duration: 0.7,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -61,37 +61,6 @@ export function Experience() {
           start: 'top 84%',
           once: true,
         },
-      });
-
-      gsap.from('.cred-row', {
-        y: 18,
-        opacity: 0,
-        duration: 0.58,
-        stagger: 0.06,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.cred-list',
-          start: 'top 86%',
-          once: true,
-        },
-      });
-
-      gsap.utils.toArray<HTMLElement>('.cred-featured__preview, .cred-major-card__preview').forEach((preview) => {
-        gsap.fromTo(
-          preview,
-          { y: 10 },
-          {
-            y: -10,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: preview,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.85,
-            },
-          }
-        );
       });
 
       ScrollTrigger.refresh();
@@ -111,7 +80,9 @@ export function Experience() {
       <div className="shell">
         <SectionHead
           id="record-title"
-          title="The record"
+          tone="obsidian-crimson"
+          title="The"
+          accent="record"
           note="Education, security operations, competitive prototyping, and campus leadership."
         />
 
@@ -122,7 +93,7 @@ export function Experience() {
               key={`${item.label}-${item.role}`}
             >
               <div className="record-row__date">{item.label}</div>
-              <div className="record-row__body">
+              <div>
                 <div className="record-row__header">
                   <h3 className="record-row__role">{item.role}</h3>
                   <span className="record-row__org">{item.org}</span>
@@ -134,13 +105,17 @@ export function Experience() {
         </div>
 
         <div className="credentials">
-          <h3 className="credentials__heading">Credentials</h3>
+          <h3 className="credentials__heading editorial-subhead">
+            <span className="editorial-subhead__lead">Credentials &amp;</span>{' '}
+            <span className="editorial-subhead__accent">certificates</span>
+          </h3>
 
-          {/* Primary Featured Experience Highlight: Redynox Virtual Internship */}
           {featuredExp ? (
             <article className="cred-featured" aria-label={featuredExp.title}>
               <div className="cred-featured__body">
-                <span className="cred-featured__badge">{featuredExp.badge}</span>
+                {featuredExp.badge ? (
+                  <span className="cred-featured__badge">{featuredExp.badge}</span>
+                ) : null}
                 <h4 className="cred-featured__title">{featuredExp.title}</h4>
                 <p className="cred-featured__issuer">
                   {featuredExp.issuer} · {featuredExp.date}
@@ -163,7 +138,7 @@ export function Experience() {
                       rel="noreferrer"
                     >
                       <span>{featuredExp.hrefLabel ?? 'Open PDF'}</span>
-                      <ArrowUpRight size={14} className="btn__arrow" />
+                      <ArrowUpRight size={15} className="btn__arrow" />
                     </a>
                   ) : null}
                 </div>
@@ -182,7 +157,6 @@ export function Experience() {
             </article>
           ) : null}
 
-          {/* Secondary Major Highlights: Hackathon Runner-up & SOC Analyst Path */}
           <div className="cred-major-grid">
             {majorCreds.map((credential) => (
               <article className="cred-major-card" key={credential.id}>
@@ -212,7 +186,7 @@ export function Experience() {
                       onClick={() => ui.openCert(credential)}
                     >
                       <span>View credential</span>
-                      <ArrowUpRight size={14} className="btn__arrow" />
+                      <ArrowUpRight size={15} className="btn__arrow" />
                     </button>
                   </div>
                 </div>
@@ -220,20 +194,18 @@ export function Experience() {
             ))}
           </div>
 
-          {/* Remaining Credentials: Compact list */}
           <ul className="cred-list" aria-label="Additional certificates and simulations">
             {standardCreds.map((credential) => (
               <li className="cred-row" key={credential.id}>
                 <div className="cred-row__main">
                   <span className="cred-row__mark" aria-hidden="true">
-                    <Shield size={16} />
+                    <FileText size={18} />
                   </span>
                   <div className="cred-row__text">
                     <span className="cred-row__title">{credential.title}</span>
                     <span className="cred-row__issuer">{credential.issuer}</span>
                   </div>
                 </div>
-
                 <div className="cred-row__actions">
                   <span className="cred-row__year">{credential.year}</span>
                   <button
@@ -241,7 +213,7 @@ export function Experience() {
                     className="btn btn--secondary btn--sm"
                     onClick={() => ui.openCert(credential)}
                   >
-                    <span>View credential</span>
+                    <span>View</span>
                     <ArrowUpRight size={14} className="btn__arrow" />
                   </button>
                 </div>

@@ -3,11 +3,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { projects, type Project, type ProjectLink } from '../data/content';
-import { useNavApi } from '../lib/ui';
 import { useReducedMotion } from '../hooks/useMedia';
 import { ProjectVisual } from './Plates';
 import { SectionField } from './SectionField';
 import { SectionHead } from './SectionHead';
+import { FlipProjectCard } from './FlipProjectCard';
 import { ArrowRight, ChromeStore, GitHub } from './Icons';
 
 function ProjectActionIcon({ link }: { link: ProjectLink }) {
@@ -19,6 +19,7 @@ function ProjectActionIcon({ link }: { link: ProjectLink }) {
       rel="noreferrer"
       aria-label={link.label}
       data-tooltip={link.label}
+      onClick={(event) => event.stopPropagation()}
     >
       {link.kind === 'chrome' ? <ChromeStore size={18} /> : <GitHub size={18} />}
     </a>
@@ -27,10 +28,10 @@ function ProjectActionIcon({ link }: { link: ProjectLink }) {
 
 function ProjectCardContent({
   project,
-  onOpen,
+  onFlip,
 }: {
   project: Project;
-  onOpen: (slug: string) => void;
+  onFlip: () => void;
 }) {
   return (
     <div className="work-card__body">
@@ -39,7 +40,8 @@ function ProjectCardContent({
           href={`/work/${project.slug}`}
           onClick={(event) => {
             event.preventDefault();
-            onOpen(project.slug);
+            event.stopPropagation();
+            onFlip();
           }}
         >
           {project.name}
@@ -58,17 +60,17 @@ function ProjectCardContent({
       </ul>
 
       <div className="work-card__actions">
-        <a
+        <button
+          type="button"
           className="btn btn--primary btn--sm"
-          href={`/work/${project.slug}`}
           onClick={(event) => {
-            event.preventDefault();
-            onOpen(project.slug);
+            event.stopPropagation();
+            onFlip();
           }}
         >
           <span>Read case study</span>
           <ArrowRight size={15} className="btn__arrow" />
-        </a>
+        </button>
 
         {project.links.slice(0, 2).map((link) => (
           <ProjectActionIcon key={link.href} link={link} />
@@ -79,7 +81,6 @@ function ProjectCardContent({
 }
 
 export function Work() {
-  const api = useNavApi();
   const reduced = useReducedMotion();
   const scope = useRef<HTMLElement>(null);
 
@@ -102,8 +103,8 @@ export function Work() {
         },
       });
 
-      gsap.utils.toArray<HTMLElement>('.work-card').forEach((card) => {
-        gsap.from(card, {
+      gsap.utils.toArray<HTMLElement>('.work-flip-scene').forEach((scene) => {
+        gsap.from(scene, {
           y: 36,
           opacity: 0,
           scale: 0.985,
@@ -111,20 +112,20 @@ export function Work() {
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: card,
+            trigger: scene,
             start: 'top 86%',
             once: true,
           },
         });
       });
 
-      /* Smooth scroll-scrubbed parallax on schematic plates & staggered card */
-      gsap.utils.toArray<HTMLElement>('.work-card .plate-svg').forEach((svg) => {
+      /* Smooth scroll-scrubbed parallax on schematic plates */
+      gsap.utils.toArray<HTMLElement>('.work-flip-face--front .plate-svg').forEach((svg) => {
         gsap.fromTo(
           svg,
-          { y: 14 },
+          { y: 12 },
           {
-            y: -14,
+            y: -12,
             ease: 'none',
             scrollTrigger: {
               trigger: svg,
@@ -135,21 +136,6 @@ export function Work() {
           }
         );
       });
-
-      gsap.fromTo(
-        '.work-bento',
-        { y: 14 },
-        {
-          y: -14,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.work-bento',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.95,
-          },
-        }
-      );
 
       ScrollTrigger.refresh();
     },
@@ -168,113 +154,150 @@ export function Work() {
       <div className="shell">
         <SectionHead
           id="work-title"
-          title="Selected work"
-          note="Four engineering studies across browser security, packet forensics, intrusion detection, and relational systems."
+          tone="crimson-silver"
+          title="Selected"
+          accent="craft"
+          note="Four engineering studies across browser security, packet forensics, intrusion detection, and relational systems. Click any panel to spin and inspect the full case study."
         />
 
         <div className="work-bento">
-          {/* 1. PromptShield — featured full-width card */}
-          <article className="work-card work-card--featured" aria-labelledby={`project-${featured.slug}`}>
-            <ProjectCardContent project={featured} onOpen={api.goToProject} />
-            <a
-              className="artboard"
-              href={`/work/${featured.slug}`}
-              aria-label={`Open ${featured.name} case study`}
-              onClick={(event) => {
-                event.preventDefault();
-                api.goToProject(featured.slug);
-              }}
-            >
-              <ProjectVisual visual={featured.visual} />
-            </a>
-          </article>
+          {/* 1. PromptShield — featured full-width glossy flip card */}
+          <FlipProjectCard
+            project={featured}
+            layout="featured"
+            enableInitialPeek
+            frontClassName="work-card--featured"
+            renderFront={(onFlip) => (
+              <>
+                <ProjectCardContent project={featured} onFlip={onFlip} />
+                <a
+                  className="artboard"
+                  href={`/work/${featured.slug}`}
+                  aria-label={`Flip ${featured.name} card to inspect case study`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onFlip();
+                  }}
+                >
+                  <ProjectVisual visual={featured.visual} />
+                </a>
+              </>
+            )}
+          />
 
-          {/* 2. OpenVPN + Sentinel — asymmetric two-column pair */}
+          {/* 2. OpenVPN + Sentinel — asymmetric two-column glossy flip pair */}
           <div className="work-pair">
-            <article className="work-card work-card--pair-left" aria-labelledby={`project-${openvpn.slug}`}>
-              <a
-                className="artboard artboard--openvpn"
-                href={`/work/${openvpn.slug}`}
-                aria-label={`Open ${openvpn.name} case study`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  api.goToProject(openvpn.slug);
-                }}
-              >
-                <ProjectVisual visual={openvpn.visual} />
-              </a>
-              <ProjectCardContent project={openvpn} onOpen={api.goToProject} />
-            </article>
+            <FlipProjectCard
+              project={openvpn}
+              layout="pair"
+              frontClassName="work-card--pair-left"
+              renderFront={(onFlip) => (
+                <>
+                  <a
+                    className="artboard artboard--openvpn"
+                    href={`/work/${openvpn.slug}`}
+                    aria-label={`Flip ${openvpn.name} card to inspect case study`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onFlip();
+                    }}
+                  >
+                    <ProjectVisual visual={openvpn.visual} />
+                  </a>
+                  <ProjectCardContent project={openvpn} onFlip={onFlip} />
+                </>
+              )}
+            />
 
-            <article className="work-card work-card--pair-right" aria-labelledby={`project-${sentinel.slug}`}>
-              <a
-                className="artboard artboard--sentinel"
-                href={`/work/${sentinel.slug}`}
-                aria-label={`Open ${sentinel.name} case study`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  api.goToProject(sentinel.slug);
-                }}
-              >
-                <ProjectVisual visual={sentinel.visual} />
-              </a>
-              <ProjectCardContent project={sentinel} onOpen={api.goToProject} />
-            </article>
+            <FlipProjectCard
+              project={sentinel}
+              layout="pair"
+              sceneClassName="work-flip-scene--pair-right"
+              frontClassName="work-card--pair-right"
+              renderFront={(onFlip) => (
+                <>
+                  <a
+                    className="artboard artboard--sentinel"
+                    href={`/work/${sentinel.slug}`}
+                    aria-label={`Flip ${sentinel.name} card to inspect case study`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onFlip();
+                    }}
+                  >
+                    <ProjectVisual visual={sentinel.visual} />
+                  </a>
+                  <ProjectCardContent project={sentinel} onFlip={onFlip} />
+                </>
+              )}
+            />
           </div>
 
-          {/* 3. Creovo — wide architectural showcase with schematic across top */}
-          <article className="work-card work-card--wide" aria-labelledby={`project-${creovo.slug}`}>
-            <a
-              className="artboard artboard--wide"
-              href={`/work/${creovo.slug}`}
-              aria-label={`Open ${creovo.name} case study`}
-              onClick={(event) => {
-                event.preventDefault();
-                api.goToProject(creovo.slug);
-              }}
-            >
-              <ProjectVisual visual={creovo.visual} />
-            </a>
-            <div className="work-card__wide-footer">
-              <div className="work-card__wide-main">
-                <h3 className="work-card__title" id={`project-${creovo.slug}`}>
-                  <a
-                    href={`/work/${creovo.slug}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      api.goToProject(creovo.slug);
-                    }}
-                  >
-                    {creovo.name}
-                  </a>
-                </h3>
-                <p className="work-card__outcome">{creovo.outcome}</p>
-                <p className="work-card__desc">{creovo.summary}</p>
-              </div>
-              <div className="work-card__wide-side">
-                <ul className="tag-list" aria-label="Technologies used">
-                  {creovo.stack.slice(0, 6).map((item) => (
-                    <li className="tag-pill" key={item}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="work-card__actions">
-                  <a
-                    className="btn btn--primary btn--sm"
-                    href={`/work/${creovo.slug}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      api.goToProject(creovo.slug);
-                    }}
-                  >
-                    <span>Read case study</span>
-                    <ArrowRight size={15} className="btn__arrow" />
-                  </a>
+          {/* 3. Creovo — wide architectural glossy flip showcase */}
+          <FlipProjectCard
+            project={creovo}
+            layout="wide"
+            frontClassName="work-card--wide"
+            renderFront={(onFlip) => (
+              <>
+                <a
+                  className="artboard artboard--wide"
+                  href={`/work/${creovo.slug}`}
+                  aria-label={`Flip ${creovo.name} card to inspect case study`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onFlip();
+                  }}
+                >
+                  <ProjectVisual visual={creovo.visual} />
+                </a>
+                <div className="work-card__wide-footer">
+                  <div className="work-card__wide-main">
+                    <h3 className="work-card__title" id={`project-${creovo.slug}`}>
+                      <a
+                        href={`/work/${creovo.slug}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          onFlip();
+                        }}
+                      >
+                        {creovo.name}
+                      </a>
+                    </h3>
+                    <p className="work-card__outcome">{creovo.outcome}</p>
+                    <p className="work-card__desc">{creovo.summary}</p>
+                  </div>
+                  <div className="work-card__wide-side">
+                    <ul className="tag-list" aria-label="Technologies used">
+                      {creovo.stack.slice(0, 6).map((item) => (
+                        <li className="tag-pill" key={item}>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="work-card__actions">
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onFlip();
+                        }}
+                      >
+                        <span>Read case study</span>
+                        <ArrowRight size={15} className="btn__arrow" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </article>
+              </>
+            )}
+          />
         </div>
       </div>
     </section>

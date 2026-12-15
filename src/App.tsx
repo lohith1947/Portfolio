@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects, profile, type Credential } from './data/content';
-import { usePathname, navigate } from './lib/router';
-import { scrollToSection, scrollToTop, setLenis, refreshScroll } from './lib/scroll';
-import { UIContext, NavContext, useNavApi, type UIControls, type NavApi } from './lib/ui';
 import { useReducedMotion } from './hooks/useMedia';
+import { usePathname, navigate } from './lib/router';
+import { destroyScroll, initScroll, refreshScroll, scrollToSection, scrollToTop } from './lib/scroll';
+import { UIContext, NavContext, useNavApi, type UIControls, type NavApi } from './lib/ui';
 import { SiteBackground } from './components/SiteBackground';
-import { SiteNav } from './components/SiteNav';
-import { ScrollProgress } from './components/ScrollProgress';
 import { EntranceReveal } from './components/EntranceReveal';
+import { ScrollProgress } from './components/ScrollProgress';
 import { PointerGlow } from './components/PointerGlow';
+import { SiteNav } from './components/SiteNav';
 import { Hero } from './components/Hero';
 import { Ticker } from './components/Ticker';
 import { Work } from './components/Work';
@@ -23,10 +20,16 @@ import { ResumeDialog } from './components/ResumeDialog';
 import { Lightbox } from './components/Lightbox';
 import { ArrowRight } from './components/Icons';
 
-function Home() {
+function Home({
+  heroRevealed,
+  readyToFlip,
+}: {
+  heroRevealed: boolean;
+  readyToFlip: boolean;
+}) {
   return (
     <>
-      <Hero />
+      <Hero revealed={heroRevealed} readyToFlip={readyToFlip} />
       <Ticker />
       <Work />
       <Capabilities />
@@ -45,7 +48,7 @@ function NotFound() {
         <p className="not-found__copy">The selected work index is the best place to start.</p>
         <button type="button" className="btn btn--primary" onClick={api.goHome}>
           <span>Return home</span>
-          <ArrowRight size={16} className="btn__arrow" />
+          <ArrowRight size={15} className="btn__arrow" />
         </button>
       </div>
     </section>
@@ -56,11 +59,10 @@ export default function App() {
   const path = usePathname();
   const reduced = useReducedMotion();
   const [entered, setEntered] = useState(false);
+  const [revealStarted, setRevealStarted] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [certificate, setCertificate] = useState<Credential | null>(null);
   const pending = useRef<string | null>(null);
-  const mainRef = useRef<HTMLElement>(null);
-  const hasMountedRef = useRef(false);
 
   const project = path.startsWith('/work/')
     ? projects.find((item) => item.slug === path.slice('/work/'.length)) ?? null
@@ -72,87 +74,58 @@ export default function App() {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }, []);
 
-  /* Ultra-smooth Lenis scrolling synced with GSAP ScrollTrigger */
   useEffect(() => {
-    if (reduced) {
-      setLenis(null);
-      return;
-    }
-
-    const lenis = new Lenis({
-      lerp: 0.055,
-      wheelMultiplier: 0.84,
-      touchMultiplier: 1.35,
-      smoothWheel: true,
-    });
-    setLenis(lenis);
-    const update = (time: number) => lenis.raf(time * 1000);
-    const onScroll = () => ScrollTrigger.update();
-
-    lenis.on('scroll', onScroll);
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(update);
-      lenis.off('scroll', onScroll);
-      lenis.destroy();
-      setLenis(null);
-    };
+    initScroll(reduced);
+    return () => destroyScroll();
   }, [reduced]);
 
-  /* Sync document title, smooth route transition, and scroll position */
   useEffect(() => {
-    document.title = project
+    const pageTitle = project
       ? `${project.name} — ${profile.name}`
       : notFound
         ? `Page not found — ${profile.name}`
         : `${profile.name} — Software Engineer & Security Researcher`;
 
-    if (hasMountedRef.current && !reduced && mainRef.current) {
-      gsap.fromTo(
-        mainRef.current,
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.55,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }
-      );
+    document.title = pageTitle;
+
+    const currentUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
     }
-    hasMountedRef.current = true;
+    canonical.href = currentUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = currentUrl;
 
     if (path === '/' && pending.current) {
       const target = pending.current;
       pending.current = null;
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          refreshScroll();
-          ScrollTrigger.refresh();
-          scrollToSection(target, true);
-          window.setTimeout(() => scrollToSection(target, true), 160);
-        });
+        scrollToSection(target, true);
+        refreshScroll();
       });
     } else {
       scrollToTop(true);
-      requestAnimationFrame(() => {
-        refreshScroll();
-        ScrollTrigger.refresh();
-      });
+      requestAnimationFrame(() => refreshScroll());
     }
+  }, [path, project, notFound]);
 
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 140);
-    return () => window.clearTimeout(timer);
-  }, [path, project, notFound, reduced]);
+  const handleRevealStart = useCallback(() => {
+    setRevealStarted(true);
+  }, []);
 
-  const handleEnterComplete = useCallback(() => {
+  const handleEntranceComplete = useCallback(() => {
+    setRevealStarted(true);
     setEntered(true);
-    requestAnimationFrame(() => {
-      refreshScroll();
-      ScrollTrigger.refresh();
-    });
+    requestAnimationFrame(() => refreshScroll());
   }, []);
 
   const goToSection = useCallback(
@@ -192,22 +165,37 @@ export default function App() {
   return (
     <UIContext.Provider value={ui}>
       <NavContext.Provider value={navApi}>
+        <SiteBackground />
+        <ScrollProgress />
+        <PointerGlow />
+
+        {!entered && !reduced && isHome ? (
+          <EntranceReveal
+            onRevealStart={handleRevealStart}
+            onComplete={handleEntranceComplete}
+          />
+        ) : null}
+
         <a className="skip-link" href="#main">
           Skip to content
         </a>
 
-        <SiteBackground />
-        <PointerGlow />
-        <ScrollProgress />
         <SiteNav />
 
-        <main id="main" ref={mainRef}>
-          {isHome ? <Home /> : project ? <CaseStudy project={project} /> : <NotFound />}
+        <main id="main">
+          {isHome ? (
+            <Home
+              heroRevealed={revealStarted || entered || reduced}
+              readyToFlip={entered || reduced}
+            />
+          ) : project ? (
+            <CaseStudy project={project} />
+          ) : (
+            <NotFound />
+          )}
         </main>
 
         <SiteFooter />
-
-        {!entered ? <EntranceReveal onComplete={handleEnterComplete} /> : null}
 
         <ResumeDialog open={resumeOpen} onClose={() => setResumeOpen(false)} />
         {certificate ? (

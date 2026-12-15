@@ -8,14 +8,14 @@ import { SectionField } from './SectionField';
 import { SectionHead } from './SectionHead';
 import { Cpu, Database, Shield } from './Icons';
 
-function PillarGlyph({ id }: { id: PillarIcon }) {
+function renderPillarIcon(id: PillarIcon) {
   switch (id) {
     case 'security':
-      return <Shield size={24} />;
+      return <Shield size={22} />;
     case 'systems':
-      return <Database size={24} />;
+      return <Database size={22} />;
     case 'interface':
-      return <Cpu size={24} />;
+      return <Cpu size={22} />;
   }
 }
 
@@ -41,10 +41,10 @@ export function Capabilities() {
       });
 
       gsap.from('.pillar-card', {
-        y: 28,
+        y: 30,
         opacity: 0,
         duration: 0.78,
-        stagger: 0.11,
+        stagger: 0.1,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -53,21 +53,6 @@ export function Capabilities() {
           once: true,
         },
       });
-
-      gsap.fromTo(
-        '.pillar-grid',
-        { y: 16 },
-        {
-          y: -16,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: scope.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.9,
-          },
-        }
-      );
 
       ScrollTrigger.refresh();
     },
@@ -86,20 +71,22 @@ export function Capabilities() {
       <div className="shell">
         <SectionHead
           id="capabilities-title"
-          title="How I build"
-          note="Three areas where most of my work lives."
+          tone="platinum-ember"
+          title="How I"
+          accent="build"
+          note="Three areas where most of my work lives — from packet inspection to data integrity and fast interfaces."
         />
 
         <div className="pillar-grid">
           {pillars.map((pillar) => (
             <article className="pillar-card" key={pillar.id}>
               <div className="pillar-card__icon" aria-hidden="true">
-                <PillarGlyph id={pillar.id} />
+                {renderPillarIcon(pillar.id)}
               </div>
               <h3 className="pillar-card__title">{pillar.title}</h3>
               <p className="pillar-card__desc">{pillar.description}</p>
               <ul className="tag-list pillar-card__tags" aria-label={`${pillar.title} skills`}>
-                {pillar.keywords.slice(0, 6).map((keyword) => (
+                {pillar.keywords.map((keyword) => (
                   <li className="tag-pill" key={keyword}>
                     {keyword}
                   </li>

@@ -26,7 +26,6 @@ export function Lightbox({ credential, onSelect, onClose }: LightboxProps) {
     }
   }, []);
 
-  /* Arrow-key cycling + Tab focus trap */
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -112,7 +111,7 @@ export function Lightbox({ credential, onSelect, onClose }: LightboxProps) {
         </div>
       </div>
 
-      <div className="lightbox__media">
+      <div className="lightbox__media" data-lenis-prevent>
         {credential.image ? (
           <img src={credential.image} alt={credential.imageAlt} />
         ) : credential.href ? (
@@ -140,7 +139,7 @@ export function Lightbox({ credential, onSelect, onClose }: LightboxProps) {
             rel="noreferrer"
           >
             <span>{credential.hrefLabel ?? 'Open document'}</span>
-            <ArrowUpRight size={15} className="btn__arrow" />
+            <ArrowUpRight size={14} className="btn__arrow" />
           </a>
         ) : null}
       </div>
